@@ -2,17 +2,22 @@
 
 Date: 2026-12-21
 
+Historical note: the v2 LLM baseline already included the `safety` schema
+category. The rubric conventions were clarified after the original v2/v3
+evaluations; those archived outputs are preserved below. The old 5-message
+held-out set is retired and was not used for v4.
+
 ## Before/after summary
 
 | Set | Version | issue_type | urgency exact | urgency within 1 | meter_no |
 |---|---|---:|---:|---:|---:|
 | 10 messages | v2 rules | 9/10 | 3/10 | 9/10 | 9/10 |
 | 10 messages | v3 rules | 10/10 | 4/10 | 10/10 | 10/10 |
-| 10 messages | v2 LLM | 10/10 | 6/10 | 10/10 | 10/10 |
+| 10 messages | v2 + safety schema LLM | 10/10 | 6/10 | 10/10 | 10/10 |
 | 10 messages | v3 LLM | 10/10 | 9/10 | 10/10 | 10/10 |
-| Held-out 5 | v3 LLM | 4/5 | 4/5 | 5/5 | 4/5 |
+| Retired held-out 5 | v3 LLM, two runs | 4/5 | 3-4/5 | 5/5 | 4/5 |
 
-## v2 baseline
+## v2 + safety schema baseline
 
 ### `python evaluate.py answer_key.json`
 
@@ -185,3 +190,23 @@ predictions were unchanged. On the held-out set, message 1's LLM urgency changed
 from 3 to 2, lowering exact urgency from 4/5 to 3/5. Other observed LLM labels
 were unchanged; held-out issue-type, within-one urgency, and meter-number scores
 were unchanged.
+
+## v4 results (three runs per set)
+
+| Set | System | issue_type range | urgency exact range | urgency within 1 range | meter_no range |
+|---|---|---:|---:|---:|---:|
+| 10-message dev set | Rules | 10/10-10/10 | 10/10-10/10 | 10/10-10/10 | 10/10-10/10 |
+| 10-message dev set | LLM | 10/10-10/10 | 10/10-10/10 | 10/10-10/10 | 10/10-10/10 |
+| Fresh held-out 8 | Rules | 4/8-4/8 | 5/8-5/8 | 5/8-5/8 | 8/8-8/8 |
+| Fresh held-out 8 | LLM | 8/8-8/8 | 8/8-8/8 | 8/8-8/8 | 8/8-8/8 |
+
+All three runs had identical scores on both sets. The three fresh held-out LLM
+runs matched every label; the rules missed the how-to question, novel-vocabulary
+safety case, outage wording, and account wording. The 10-message set was used
+for rubric/rule development, so its perfect scores are development results, not
+an independent estimate.
+
+The three development-set runs had no mismatch lines. The same fresh-held-out
+rule mismatches appeared in each run: `#1` issue type/urgency, `#5` issue
+type/urgency, `#7` issue type/urgency, and `#8` issue type. The LLM had no
+mismatches on the fresh set in any of the three runs.

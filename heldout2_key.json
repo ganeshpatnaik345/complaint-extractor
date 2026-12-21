@@ -1,0 +1,50 @@
+[
+  {
+    "message": "How can I request an additional meter for my small workshop?",
+    "issue_type": "other",
+    "urgency": 1,
+    "meter_no": null
+  },
+  {
+    "message": "Meters 42816 and 73054 both went blank overnight; please inspect them.",
+    "issue_type": "meter",
+    "urgency": 3,
+    "meter_no": "42816"
+  },
+  {
+    "message": "Meter 18427 has shown a blank screen since Monday. When could a technician come?",
+    "issue_type": "meter",
+    "urgency": 3,
+    "meter_no": "18427"
+  },
+  {
+    "message": "My bill was chargd twise this month, plz chek it.",
+    "issue_type": "billing",
+    "urgency": 3,
+    "meter_no": null
+  },
+  {
+    "message": "The service cabinet is crackling and smells like melted plastic; please check it.",
+    "issue_type": "safety",
+    "urgency": 5,
+    "meter_no": null
+  },
+  {
+    "message": "Everything works again now. Many thanks to the technician who came.",
+    "issue_type": "other",
+    "urgency": 1,
+    "meter_no": null
+  },
+  {
+    "message": "No electricity in our building since 10 a.m.; the fridge is warming.",
+    "issue_type": "outage",
+    "urgency": 4,
+    "meter_no": null
+  },
+  {
+    "message": "Please update the phone contact on my account when convenient.",
+    "issue_type": "account",
+    "urgency": 2,
+    "meter_no": null
+  }
+]

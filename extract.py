@@ -22,10 +22,14 @@ def extract_info(message: str) -> dict:
     urgency = 2
     if issue_type == "safety":
         urgency = 5
-    if issue_type == "outage":
+    elif issue_type == "outage":
         urgency = 4
-    if any(w in text for w in URGENT_WORDS):
-        urgency = 5
+    elif any(w in text for w in URGENT_WORDS):
+        urgency = 4
+    elif issue_type in ("billing", "meter"):
+        urgency = 3
+    elif "thank" in text:
+        urgency = 1
 
     match = re.search(r"meter\D{0,15}(\d{4,6})", text)
     meter_no = match.group(1) if match else None

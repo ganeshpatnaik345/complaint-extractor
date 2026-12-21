@@ -16,7 +16,7 @@ def test_extract_outage():
 def test_extract_urgent_meter():
     info = extract_info("Meter 48213 wrong reading. Very urgent!")
     assert info["issue_type"] == "meter"
-    assert info["urgency"] == 5
+    assert info["urgency"] == 4
 
 
 def test_extract_no_meter_number():
@@ -33,6 +33,16 @@ def test_safety_rule():
     info = extract_info("spark near the pole")
     assert info["issue_type"] == "safety"
     assert info["urgency"] == 5
+
+
+def test_refund_asap_urgency_is_four():
+    info = extract_info("Paid twice by mistake, need refund asap")
+    assert info["urgency"] == 4
+
+
+def test_thanks_needs_no_action():
+    info = extract_info("Thanks for fixing this, all good now")
+    assert info["urgency"] == 1
 
 
 def test_api_flow():

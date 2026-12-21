@@ -33,6 +33,14 @@ def test_safety_issue_type_is_valid():
     }
 
 
+def test_two_meter_numbers_rejected_then_fixed():
+    bad = '{"issue_type": "meter", "urgency": 3, "meter_no": "61428, 90731"}'
+    good = '{"issue_type": "meter", "urgency": 3, "meter_no": "61428"}'
+    fake = make_fake([bad, good])
+    assert extract_with_llm("two meters", fake)["meter_no"] == "61428"
+    assert len(fake.calls) == 2
+
+
 def test_json_in_code_fence():
     fake = make_fake(["```json\n" + GOOD + "\n```"])
     assert extract_with_llm("No power", fake)["issue_type"] == "outage"

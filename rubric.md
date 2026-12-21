@@ -1,7 +1,19 @@
 # Urgency rubric
 
-5 = safety hazard (sparks, exposed wires, fire risk)
-4 = outage, or customer demands an immediate fix
-3 = service problem needing correction (billing error, refund)
-2 = routine problem or request
-1 = no action needed (thanks, information only)
+## Urgency scale
+
+5 = safety hazard (sparks, burning smell, exposed wires, fire risk)
+4 = outage, OR the customer explicitly demands immediate action
+    ("urgent", "asap", "immediately")
+3 = service problem needing correction (billing error, refund, faulty meter)
+2 = routine request or problem
+1 = no action needed (thanks, information-only questions)
+
+If more than one urgency level applies, use the highest.
+
+## Conventions
+
+- If several meter numbers appear, `meter_no` is the first one mentioned.
+- Return only the first meter number, digits only; `meter_no` is `null` when
+  no meter number is given.
+- An information question is `other`, urgency 1.

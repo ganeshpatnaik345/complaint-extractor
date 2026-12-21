@@ -6,19 +6,23 @@ from pydantic import BaseModel, Field, ValidationError
 class Complaint(BaseModel):
     issue_type: Literal["billing", "outage", "meter", "account", "safety", "other"]
     urgency: int = Field(ge=1, le=5)
-    meter_no: str | None = None
+    meter_no: str | None = Field(default=None, pattern=r"^\d{4,6}$")
 
 
 PROMPT = """You extract structured data from a customer complaint.
 Return ONLY a JSON object, with no explanation, and exactly these fields:
 - issue_type: one of "billing", "outage", "meter", "account", "safety", "other"
 - urgency: an integer from 1 to 5 using this scale:
-  5 = safety hazard (sparks, exposed wires, fire risk)
-  4 = outage, or customer demands an immediate fix
-  3 = service problem needing correction (billing error, refund)
-  2 = routine problem or request
-  1 = no action needed (thanks, information only)
-- meter_no: the meter number as text, or null if there is none
+  5 = safety hazard (sparks, burning smell, exposed wires, fire risk)
+  4 = outage, OR the customer explicitly demands immediate action
+      ("urgent", "asap", "immediately")
+  3 = service problem needing correction (billing error, refund, faulty meter)
+  2 = routine request or problem
+  1 = no action needed (thanks, information-only questions)
+- If more than one urgency level applies, use the highest.
+- If several meter numbers appear, return only the first one, digits only.
+- An information question with no problem reported is "other", urgency 1.
+- meter_no: the first meter number as 4-6 digits, or null if there is none
 
 Complaint: {message}"""
 
