@@ -32,27 +32,31 @@ them through a FastAPI REST API. Uses synthetic data only.
 - main.py: FastAPI endpoints
 - test_app.py: unit and API tests
 
-## Results (18 hand-labeled synthetic messages)
+## Evaluation (hand-labeled synthetic messages, 3 runs each)
 
-| Set | System | issue_type range | urgency exact range | urgency within 1 range | meter_no range |
-|---|---|---:|---:|---:|---:|
-| 10-message dev set | Rules | 10/10-10/10 | 10/10-10/10 | 10/10-10/10 | 10/10-10/10 |
-| 10-message dev set | LLM | 10/10-10/10 | 10/10-10/10 | 10/10-10/10 | 10/10-10/10 |
-| Fresh held-out 8 | Rules | 4/8-4/8 | 5/8-5/8 | 5/8-5/8 | 8/8-8/8 |
-| Fresh held-out 8 | LLM | 8/8-8/8 | 8/8-8/8 | 8/8-8/8 | 8/8-8/8 |
+| Set | System | issue_type | urgency exact | meter_no |
+|---|---|---:|---:|---:|
+| 10-message dev | Rules | 10/10 | 10/10 | 10/10 |
+| 10-message dev | LLM | 10/10 | 10/10 | 10/10 |
+| Fresh held-out (8) | Rules | 4/8 | 5/8 | 8/8 |
+| Fresh held-out (8) | LLM | 8/8 | 8/8 | 8/8 |
 
-Urgency rubric: 5 = safety hazard; 4 = outage or explicit immediate-action
-demand; 3 = service problem needing correction; 2 = routine request or
-problem; 1 = no action needed. If multiple levels apply, use the highest.
-Return only the first meter number; information questions without a reported
-problem are `other`, urgency 1.
+- Complete-message accuracy was 10/10 for both systems on the dev set; on the
+  fresh held-out set it was 4/8 for rules and 8/8 for the LLM.
+- The rules were tuned on the dev set, so their perfect dev score is not
+  evidence of general quality. On unseen messages they reached 4/8 issue type
+  and 5/8 urgency.
+- The LLM held 8/8 on unseen messages across three runs. With only 8 synthetic
+  messages, this is promising, not proof; repeated runs show stability, not
+  independent evidence.
+- Changes that mattered: a written urgency rubric with "highest level wins",
+  and a schema that rejects multiple meter numbers so the retry loop can
+  correct them.
 
-The original v2 LLM baseline already had the `safety` schema category; adding
-the written rubric raised its 10-message exact-urgency score from 6/10 to 9/10.
-The development set was used for tuning, so those results are not independent.
-On the fresh held-out set, the LLM matched all eight labels in each of three
-runs; this small synthetic sample is only a rough signal. The retired 5-message
-set is not reused; its prior LLM urgency score varied from 3/5 to 4/5.
+Limitations: synthetic data, tiny test sets, and labels written by one person.
+The original v2 LLM baseline already had the `safety` schema category. The
+retired 5-message set is not reused; its prior LLM urgency score varied from
+3/5 to 4/5.
 
 ## Known limitations
 - Keyword rules still miss some question intent and unfamiliar issue wording.

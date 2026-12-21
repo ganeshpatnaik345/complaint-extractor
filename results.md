@@ -210,3 +210,14 @@ The three development-set runs had no mismatch lines. The same fresh-held-out
 rule mismatches appeared in each run: `#1` issue type/urgency, `#5` issue
 type/urgency, `#7` issue type/urgency, and `#8` issue type. The LLM had no
 mismatches on the fresh set in any of the three runs.
+
+### Fresh-held-out rules misses
+
+- `#1`: The `meter` keyword matched an informational how-to question; the rules
+  do not infer question intent, so it assigned urgency 3 instead of 1.
+- `#5`: "Crackling" and "melted plastic" are not safety keywords, so the rules
+  returned `other`, urgency 2, instead of `safety`, urgency 5.
+- `#7`: "No electricity" is not in the outage keyword list, so the rules
+  returned `other`, urgency 2, instead of `outage`, urgency 4.
+- `#8`: "Phone contact" is not in the account keyword list, so the rules
+  returned `other` instead of `account`; urgency was correct.
