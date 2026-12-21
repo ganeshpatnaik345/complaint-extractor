@@ -1,0 +1,394 @@
+{
+  "dataset": "answer_key.json",
+  "model": "claude-haiku-5-5",
+  "evaluated_at": "2026-12-21T17:10:52.827455+05:30",
+  "run_number": 2,
+  "run_count": 3,
+  "message_count": 10,
+  "scores": {
+    "rules": {
+      "issue_type": 10,
+      "urgency": 10,
+      "meter_no": 10,
+      "all_correct": 10
+    },
+    "llm": {
+      "issue_type": 10,
+      "urgency": 10,
+      "meter_no": 10,
+      "all_correct": 10
+    }
+  },
+  "messages": [
+    {
+      "index": 1,
+      "message": "meter 48213 showing wrong reading since yesterday, very urgent!",
+      "gold": {
+        "message": "meter 48213 showing wrong reading since yesterday, very urgent!",
+        "issue_type": "meter",
+        "urgency": 4,
+        "meter_no": "48213"
+      },
+      "rules": {
+        "prediction": {
+          "issue_type": "meter",
+          "urgency": 4,
+          "meter_no": "48213"
+        },
+        "checks": {
+          "issue_type": true,
+          "urgency": true,
+          "meter_no": true
+        },
+        "all_correct": true
+      },
+      "llm": {
+        "prediction": {
+          "issue_type": "meter",
+          "urgency": 4,
+          "meter_no": "48213"
+        },
+        "checks": {
+          "issue_type": true,
+          "urgency": true,
+          "meter_no": true
+        },
+        "all_correct": true,
+        "error": null
+      }
+    },
+    {
+      "index": 2,
+      "message": "Bill amount is too high this month",
+      "gold": {
+        "message": "Bill amount is too high this month",
+        "issue_type": "billing",
+        "urgency": 3,
+        "meter_no": null
+      },
+      "rules": {
+        "prediction": {
+          "issue_type": "billing",
+          "urgency": 3,
+          "meter_no": null
+        },
+        "checks": {
+          "issue_type": true,
+          "urgency": true,
+          "meter_no": true
+        },
+        "all_correct": true
+      },
+      "llm": {
+        "prediction": {
+          "issue_type": "billing",
+          "urgency": 3,
+          "meter_no": null
+        },
+        "checks": {
+          "issue_type": true,
+          "urgency": true,
+          "meter_no": true
+        },
+        "all_correct": true,
+        "error": null
+      }
+    },
+    {
+      "index": 3,
+      "message": "No power in our street since morning, meter no: 77120",
+      "gold": {
+        "message": "No power in our street since morning, meter no: 77120",
+        "issue_type": "outage",
+        "urgency": 4,
+        "meter_no": "77120"
+      },
+      "rules": {
+        "prediction": {
+          "issue_type": "outage",
+          "urgency": 4,
+          "meter_no": "77120"
+        },
+        "checks": {
+          "issue_type": true,
+          "urgency": true,
+          "meter_no": true
+        },
+        "all_correct": true
+      },
+      "llm": {
+        "prediction": {
+          "issue_type": "outage",
+          "urgency": 4,
+          "meter_no": "77120"
+        },
+        "checks": {
+          "issue_type": true,
+          "urgency": true,
+          "meter_no": true
+        },
+        "all_correct": true,
+        "error": null
+      }
+    },
+    {
+      "index": 4,
+      "message": "Want to change my registered mobile number",
+      "gold": {
+        "message": "Want to change my registered mobile number",
+        "issue_type": "account",
+        "urgency": 2,
+        "meter_no": null
+      },
+      "rules": {
+        "prediction": {
+          "issue_type": "account",
+          "urgency": 2,
+          "meter_no": null
+        },
+        "checks": {
+          "issue_type": true,
+          "urgency": true,
+          "meter_no": true
+        },
+        "all_correct": true
+      },
+      "llm": {
+        "prediction": {
+          "issue_type": "account",
+          "urgency": 2,
+          "meter_no": null
+        },
+        "checks": {
+          "issue_type": true,
+          "urgency": true,
+          "meter_no": true
+        },
+        "all_correct": true,
+        "error": null
+      }
+    },
+    {
+      "index": 5,
+      "message": "Smart meter 90551 not sending data to the app",
+      "gold": {
+        "message": "Smart meter 90551 not sending data to the app",
+        "issue_type": "meter",
+        "urgency": 3,
+        "meter_no": "90551"
+      },
+      "rules": {
+        "prediction": {
+          "issue_type": "meter",
+          "urgency": 3,
+          "meter_no": "90551"
+        },
+        "checks": {
+          "issue_type": true,
+          "urgency": true,
+          "meter_no": true
+        },
+        "all_correct": true
+      },
+      "llm": {
+        "prediction": {
+          "issue_type": "meter",
+          "urgency": 3,
+          "meter_no": "90551"
+        },
+        "checks": {
+          "issue_type": true,
+          "urgency": true,
+          "meter_no": true
+        },
+        "all_correct": true,
+        "error": null
+      }
+    },
+    {
+      "index": 6,
+      "message": "hi my lights r flickering n sometimes there is a spark near the pole!!",
+      "gold": {
+        "message": "hi my lights r flickering n sometimes there is a spark near the pole!!",
+        "issue_type": "safety",
+        "urgency": 5,
+        "meter_no": null
+      },
+      "rules": {
+        "prediction": {
+          "issue_type": "safety",
+          "urgency": 5,
+          "meter_no": null
+        },
+        "checks": {
+          "issue_type": true,
+          "urgency": true,
+          "meter_no": true
+        },
+        "all_correct": true
+      },
+      "llm": {
+        "prediction": {
+          "issue_type": "safety",
+          "urgency": 5,
+          "meter_no": null
+        },
+        "checks": {
+          "issue_type": true,
+          "urgency": true,
+          "meter_no": true
+        },
+        "all_correct": true,
+        "error": null
+      }
+    },
+    {
+      "index": 7,
+      "message": "Paid the bill twice by mistake, need refund asap",
+      "gold": {
+        "message": "Paid the bill twice by mistake, need refund asap",
+        "issue_type": "billing",
+        "urgency": 4,
+        "meter_no": null
+      },
+      "rules": {
+        "prediction": {
+          "issue_type": "billing",
+          "urgency": 4,
+          "meter_no": null
+        },
+        "checks": {
+          "issue_type": true,
+          "urgency": true,
+          "meter_no": true
+        },
+        "all_correct": true
+      },
+      "llm": {
+        "prediction": {
+          "issue_type": "billing",
+          "urgency": 4,
+          "meter_no": null
+        },
+        "checks": {
+          "issue_type": true,
+          "urgency": true,
+          "meter_no": true
+        },
+        "all_correct": true,
+        "error": null
+      }
+    },
+    {
+      "index": 8,
+      "message": "meter number is 3321, display blank. please fix immediately",
+      "gold": {
+        "message": "meter number is 3321, display blank. please fix immediately",
+        "issue_type": "meter",
+        "urgency": 4,
+        "meter_no": "3321"
+      },
+      "rules": {
+        "prediction": {
+          "issue_type": "meter",
+          "urgency": 4,
+          "meter_no": "3321"
+        },
+        "checks": {
+          "issue_type": true,
+          "urgency": true,
+          "meter_no": true
+        },
+        "all_correct": true
+      },
+      "llm": {
+        "prediction": {
+          "issue_type": "meter",
+          "urgency": 4,
+          "meter_no": "3321"
+        },
+        "checks": {
+          "issue_type": true,
+          "urgency": true,
+          "meter_no": true
+        },
+        "all_correct": true,
+        "error": null
+      }
+    },
+    {
+      "index": 9,
+      "message": "Power cut again. 3rd time this week. Meter 55102",
+      "gold": {
+        "message": "Power cut again. 3rd time this week. Meter 55102",
+        "issue_type": "outage",
+        "urgency": 4,
+        "meter_no": "55102"
+      },
+      "rules": {
+        "prediction": {
+          "issue_type": "outage",
+          "urgency": 4,
+          "meter_no": "55102"
+        },
+        "checks": {
+          "issue_type": true,
+          "urgency": true,
+          "meter_no": true
+        },
+        "all_correct": true
+      },
+      "llm": {
+        "prediction": {
+          "issue_type": "outage",
+          "urgency": 4,
+          "meter_no": "55102"
+        },
+        "checks": {
+          "issue_type": true,
+          "urgency": true,
+          "meter_no": true
+        },
+        "all_correct": true,
+        "error": null
+      }
+    },
+    {
+      "index": 10,
+      "message": "Thanks for fixing the issue yesterday, all good now",
+      "gold": {
+        "message": "Thanks for fixing the issue yesterday, all good now",
+        "issue_type": "other",
+        "urgency": 1,
+        "meter_no": null
+      },
+      "rules": {
+        "prediction": {
+          "issue_type": "other",
+          "urgency": 1,
+          "meter_no": null
+        },
+        "checks": {
+          "issue_type": true,
+          "urgency": true,
+          "meter_no": true
+        },
+        "all_correct": true
+      },
+      "llm": {
+        "prediction": {
+          "issue_type": "other",
+          "urgency": 1,
+          "meter_no": null
+        },
+        "checks": {
+          "issue_type": true,
+          "urgency": true,
+          "meter_no": true
+        },
+        "all_correct": true,
+        "error": null
+      }
+    }
+  ]
+}

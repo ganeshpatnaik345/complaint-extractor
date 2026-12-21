@@ -29,6 +29,22 @@ def test_meter_number_with_words_in_between():
     assert info["meter_no"] == "3321"
 
 
+def test_long_number_not_truncated():
+    assert extract_info("meter 12345678 is dead")["meter_no"] is None
+
+
+def test_three_digit_meter_number_is_not_extracted():
+    assert extract_info("meter 731 is dead")["meter_no"] is None
+
+
+def test_kilometer_is_not_a_meter():
+    assert extract_info("the pole is 2 kilometer away")["issue_type"] == "other"
+
+
+def test_fire_substring_is_not_a_safety_keyword():
+    assert extract_info("the old engine misfired")["issue_type"] == "other"
+
+
 def test_safety_rule():
     info = extract_info("spark near the pole")
     assert info["issue_type"] == "safety"
@@ -42,6 +58,12 @@ def test_refund_asap_urgency_is_four():
 
 def test_thanks_needs_no_action():
     info = extract_info("Thanks for fixing this, all good now")
+    assert info["urgency"] == 1
+
+
+def test_thank_you_with_meter_keyword_needs_no_action():
+    info = extract_info("Thanks, the meter display is working again")
+    assert info["issue_type"] == "meter"
     assert info["urgency"] == 1
 
 

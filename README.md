@@ -14,8 +14,8 @@ them through a FastAPI REST API. Uses synthetic data only.
 
 ## Compare and evaluate
     python compare.py
-    python evaluate.py answer_key.json
-    python evaluate.py heldout2_key.json
+    python evaluate.py answer_key.json --runs 3
+    python evaluate.py heldout3_key.json --runs 3
 
 ## Files
 - extract.py: rule-based extraction
@@ -24,41 +24,47 @@ them through a FastAPI REST API. Uses synthetic data only.
 - evaluate.py: score rules and LLM results against a labeled JSON key
 - rubric.md: urgency labeling rubric
 - answer_key.json: 10-message development labels
-- heldout2_key.json: fresh held-out labels
-- predictions.md: predictions recorded before the fresh held-out runs
-- results.md: archived baseline and repeated v4 scores
+- heldout3_key.json: latest fresh held-out labels
+- predictions3.md: predictions recorded before the latest held-out runs
+- runs/: JSON details for each evaluation run
+- results.md: archived baselines and repeated evaluation scores
 - db.py: SQLite connection and saving
 - ingest.py: CSV -> extract -> database (safe to re-run)
 - main.py: FastAPI endpoints
 - test_app.py: unit and API tests
+- test_llm_extract.py and test_evaluate.py: schema/retry and scoring tests
 
-## Evaluation (hand-labeled synthetic messages, 3 runs each)
+## Current evaluation (10 dev + 9 fresh held-out messages, 3 runs each)
 
-| Set | System | issue_type | urgency exact | meter_no |
-|---|---|---:|---:|---:|
-| 10-message dev | Rules | 10/10 | 10/10 | 10/10 |
-| 10-message dev | LLM | 10/10 | 10/10 | 10/10 |
-| Fresh held-out (8) | Rules | 4/8 | 5/8 | 8/8 |
-| Fresh held-out (8) | LLM | 8/8 | 8/8 | 8/8 |
+| Set | System | issue_type | urgency exact | meter_no | all fields correct |
+|---|---|---:|---:|---:|---:|
+| 10-message dev | Rules | 10/10 | 10/10 | 10/10 | 10/10 |
+| 10-message dev | LLM | 10/10 | 10/10 | 10/10 | 10/10 |
+| Fresh held-out (9) | Rules | 9/9 | 7/9 | 9/9 | 7/9 |
+| Fresh held-out (9) | LLM | 8/9 | 9/9 | 9/9 | 8/9 |
 
-- Complete-message accuracy was 10/10 for both systems on the dev set; on the
-  fresh held-out set it was 4/8 for rules and 8/8 for the LLM.
-- The rules were tuned on the dev set, so their perfect dev score is not
-  evidence of general quality. On unseen messages they reached 4/8 issue type
-  and 5/8 urgency.
-- The LLM held 8/8 on unseen messages across three runs. With only 8 synthetic
-  messages, this is promising, not proof; repeated runs show stability, not
-  independent evidence.
-- Changes that mattered: a written urgency rubric with "highest level wins",
-  and a schema that rejects multiple meter numbers so the retry loop can
-  correct them.
+- Rules were tuned on the dev set; their perfect dev result is not evidence of
+  general quality. They got 7/9 fresh-held-out messages completely right.
+- Rules were patched after earlier held-out failures, so their improved score
+  reflects fixed vocabulary gaps, not proven generalization.
+- On 9 further messages both systems were close on issue type; the LLM followed
+  the urgency rubric better (9/9 vs 7/9). Sample sizes are small.
+- The LLM got 8/9 fresh-held-out messages completely right and was stable across
+  three runs. The remaining miss was the issue type for a resolved bill thank-you.
+- The 9-message fresh set was written and labeled before evaluation; no prompt,
+  schema, or rules changes followed. Repeated runs show stability, not three
+  independent tests.
+- Boundary-aware matching avoids substring and long-number truncation errors;
+  the schema/retry rejects out-of-range meter numbers. The 4-6 digit meter
+  format is an assumption and has not been verified against a utility source.
 
 Limitations: synthetic data, tiny test sets, and labels written by one person.
-The original v2 LLM baseline already had the `safety` schema category. The
-retired 5-message set is not reused; its prior LLM urgency score varied from
-3/5 to 4/5.
+The complaint tags and escaping reduce prompt-injection exposure but do not
+guarantee truthfulness; model outputs should not trigger actions without
+independent checks. The original v2 LLM baseline already had the `safety`
+schema category. Earlier held-out sets are retired after review.
 
 ## Known limitations
 - Keyword rules still miss some question intent and unfamiliar issue wording.
-- Eight held-out synthetic messages are not enough to establish generalization.
+- Nine held-out synthetic messages are not enough to establish generalization.
 - The LLM meter field supports one meter number only.

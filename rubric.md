@@ -16,4 +16,6 @@ If more than one urgency level applies, use the highest.
 - If several meter numbers appear, `meter_no` is the first one mentioned.
 - Return only the first meter number, digits only; `meter_no` is `null` when
   no meter number is given.
+- This project assumes meter numbers have 4-6 digits; the actual utility
+  format has not been verified. Numbers outside that range are treated as null.
 - An information question is `other`, urgency 1.

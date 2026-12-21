@@ -221,3 +221,34 @@ mismatches on the fresh set in any of the three runs.
   returned `other`, urgency 2, instead of `outage`, urgency 4.
 - `#8`: "Phone contact" is not in the account keyword list, so the rules
   returned `other` instead of `account`; urgency was correct.
+
+## Follow-up after robustness review
+
+Date: 2026-12-21
+
+Model: `claude-haiku-5-5`
+
+After meter-boundary, keyword-boundary, thank-you urgency, and complaint-data
+framing changes, the 10-message development set was run three times. A new
+9-message set was written and labeled, and its predictions recorded, before its
+three evaluation runs. No prompt, schema, or rule changes followed those runs.
+The earlier 8-message set was not rerun.
+
+| Set | System | issue_type | urgency exact | meter_no | all fields correct |
+|---|---|---:|---:|---:|---:|
+| Dev (10), three runs | Rules | 10/10 | 10/10 | 10/10 | 10/10 |
+| Dev (10), three runs | LLM | 10/10 | 10/10 | 10/10 | 10/10 |
+| Fresh held-out (9), three runs | Rules | 9/9 | 7/9 | 9/9 | 7/9 |
+| Fresh held-out (9), three runs | LLM | 8/9 | 9/9 | 9/9 | 8/9 |
+
+All three runs had identical per-field and complete-message scores. The rules
+missed urgency on the gibberish and kilometer messages; the LLM's only
+complete-message miss was labeling the resolved bill thank-you as `other`
+instead of `billing`. Run-level JSON records, including model, timestamp, gold
+labels, predictions, and checks, are in `runs/`.
+
+### Latest fresh-held-out misses
+
+- `#4` rules urgency: gibberish defaults to urgency 2, while the key treats unintelligible input as no action, urgency 1.
+- `#8` rules urgency: an unfamiliar no-issue statement falls back to urgency 2; the rules have no general information-only classifier for urgency 1.
+- `#9` LLM issue type: the resolved bill thank-you was interpreted as `other`, overlooking the explicit billing context labeled `billing`.
