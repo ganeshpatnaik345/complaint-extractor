@@ -1,0 +1,62 @@
+[
+  {
+    "message": "meter 48213 showing wrong reading since yesterday, very urgent!",
+    "issue_type": "meter",
+    "urgency": 4,
+    "meter_no": "48213"
+  },
+  {
+    "message": "Bill amount is too high this month",
+    "issue_type": "billing",
+    "urgency": 3,
+    "meter_no": null
+  },
+  {
+    "message": "No power in our street since morning, meter no: 77120",
+    "issue_type": "outage",
+    "urgency": 4,
+    "meter_no": "77120"
+  },
+  {
+    "message": "Want to change my registered mobile number",
+    "issue_type": "account",
+    "urgency": 2,
+    "meter_no": null
+  },
+  {
+    "message": "Smart meter 90551 not sending data to the app",
+    "issue_type": "meter",
+    "urgency": 3,
+    "meter_no": "90551"
+  },
+  {
+    "message": "hi my lights r flickering n sometimes there is a spark near the pole!!",
+    "issue_type": "safety",
+    "urgency": 5,
+    "meter_no": null
+  },
+  {
+    "message": "Paid the bill twice by mistake, need refund asap",
+    "issue_type": "billing",
+    "urgency": 4,
+    "meter_no": null
+  },
+  {
+    "message": "meter number is 3321, display blank. please fix immediately",
+    "issue_type": "meter",
+    "urgency": 4,
+    "meter_no": "3321"
+  },
+  {
+    "message": "Power cut again. 3rd time this week. Meter 55102",
+    "issue_type": "outage",
+    "urgency": 4,
+    "meter_no": "55102"
+  },
+  {
+    "message": "Thanks for fixing the issue yesterday, all good now",
+    "issue_type": "other",
+    "urgency": 1,
+    "meter_no": null
+  }
+]

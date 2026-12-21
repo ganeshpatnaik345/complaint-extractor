@@ -15,10 +15,15 @@ MESSAGES = [
     "Thanks for fixing the issue yesterday, all good now",
 ]
 
-for i, msg in enumerate(MESSAGES, 1):
-    rules = extract_info(msg)
-    try:
-        llm = extract_with_llm(msg, call_llm)
-    except Exception as e:
-        llm = f"FAILED: {e}"
-    print(f"\n#{i} MSG:   {msg}\n   RULES: {rules}\n   LLM:   {llm}")
+def main():
+    for i, msg in enumerate(MESSAGES, 1):
+        rules = extract_info(msg)
+        try:
+            llm = extract_with_llm(msg, call_llm)
+        except Exception as e:
+            llm = f"FAILED: {e}"
+        print(f"\n#{i} MSG:   {msg}\n   RULES: {rules}\n   LLM:   {llm}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,32 @@
+[
+  {
+    "message": "The meter reading on my account has been stuck since last night; could someone look at it?",
+    "issue_type": "meter",
+    "urgency": 3,
+    "meter_no": null
+  },
+  {
+    "message": "i was charged twise for april, can you check?",
+    "issue_type": "billing",
+    "urgency": 3,
+    "meter_no": null
+  },
+  {
+    "message": "Meters 61428 and 90731 both show blank displays; please arrange a repair.",
+    "issue_type": "meter",
+    "urgency": 3,
+    "meter_no": "61428"
+  },
+  {
+    "message": "There's a burning smell and sparks at the exposed cable beside meter 31804.",
+    "issue_type": "safety",
+    "urgency": 5,
+    "meter_no": "31804"
+  },
+  {
+    "message": "Could you explain how I can request a new meter?",
+    "issue_type": "other",
+    "urgency": 1,
+    "meter_no": null
+  }
+]
