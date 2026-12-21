@@ -1,6 +1,7 @@
 import re
 
 ISSUE_KEYWORDS = {
+    "safety": ["spark", "sparks", "fire", "shock", "exposed wire"],
     "billing": ["bill", "amount", "charged"],
     "outage": ["no power", "outage", "power cut"],
     "meter": ["meter", "reading"],
@@ -19,12 +20,14 @@ def extract_info(message: str) -> dict:
             break
 
     urgency = 2
+    if issue_type == "safety":
+        urgency = 5
     if issue_type == "outage":
         urgency = 4
     if any(w in text for w in URGENT_WORDS):
         urgency = 5
 
-    match = re.search(r"meter\D{0,10}(\d{4,6})", text)
+    match = re.search(r"meter\D{0,15}(\d{4,6})", text)
     meter_no = match.group(1) if match else None
 
     return {"issue_type": issue_type, "urgency": urgency, "meter_no": meter_no}

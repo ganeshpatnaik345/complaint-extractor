@@ -12,7 +12,12 @@ class Complaint(BaseModel):
 PROMPT = """You extract structured data from a customer complaint.
 Return ONLY a JSON object, with no explanation, and exactly these fields:
 - issue_type: one of "billing", "outage", "meter", "account", "safety", "other"
-- urgency: an integer from 1 (low) to 5 (critical)
+- urgency: an integer from 1 to 5 using this scale:
+  5 = safety hazard (sparks, exposed wires, fire risk)
+  4 = outage, or customer demands an immediate fix
+  3 = service problem needing correction (billing error, refund)
+  2 = routine problem or request
+  1 = no action needed (thanks, information only)
 - meter_no: the meter number as text, or null if there is none
 
 Complaint: {message}"""

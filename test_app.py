@@ -24,6 +24,17 @@ def test_extract_no_meter_number():
     assert info["meter_no"] is None
 
 
+def test_meter_number_with_words_in_between():
+    info = extract_info("meter number is 3321, display blank")
+    assert info["meter_no"] == "3321"
+
+
+def test_safety_rule():
+    info = extract_info("spark near the pole")
+    assert info["issue_type"] == "safety"
+    assert info["urgency"] == 5
+
+
 def test_api_flow():
     ingest()
     r = client.get("/api/results")
