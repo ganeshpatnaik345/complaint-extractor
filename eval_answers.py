@@ -36,6 +36,11 @@ def run(path: str = "rag_questions.json"):
                     problems.append(
                         f"citations {result['citations']} lack {sorted(expected)}"
                     )
+                if (
+                    question.get("requires_not_covered")
+                    and not result["not_covered"]
+                ):
+                    problems.append("did not list the unsupported question part")
         else:
             if result["answerable"]:
                 problems.append("answered an unanswerable question")
@@ -43,11 +48,17 @@ def run(path: str = "rag_questions.json"):
                 problems.append("did not use the exact refusal")
             if result["citations"]:
                 problems.append("a refusal included citations")
+            if not result["not_covered"]:
+                problems.append("a refusal did not list the uncovered request")
 
         good += int(not problems)
         status = "OK" if not problems else "PROBLEM: " + "; ".join(problems)
         print(f"#{index} {status}")
-        print(f"    answer: {result['answer']}\n    cited: {result['citations']}")
+        print(
+            f"    answer: {result['answer']}\n"
+            f"    cited: {result['citations']}\n"
+            f"    not covered: {result['not_covered']}"
+        )
 
     print(f"\nAll checks passed: {good}/{len(questions)}")
 

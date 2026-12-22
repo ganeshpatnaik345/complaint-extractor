@@ -359,5 +359,229 @@ small and subjective. The evaluator checks required text and citation presence,
 not whether every detail is semantically entailed. Citation allow-listing also
 does not prove an answer is faithful.
 
-The separate five-question synonym set, `rag_hard.json`, was not evaluated or
-used for tuning.
+The expanded hard set was written and its expected behaviors and failure
+predictions were recorded before either evaluation ran. It is not used to tune
+the prompt or policy documents.
+
+## Hard RAG evaluation v1
+
+Date: 2026-12-22
+
+The 14-question hard set includes no-shared-word questions, near-misses, false
+premises, an embedded instruction, a two-chunk/partly-unanswerable question,
+and vague or unsupported requests. No prompt or policy-document changes were
+made before the first v1 run or during its three repetitions; later schema and
+safety changes are documented separately below.
+
+### Retrieval
+
+| Metric | Result |
+|---|---:|
+| Answerable questions | 8 |
+| hit@1 | 4/8 |
+| hit@3 (all expected chunks) | 7/8 |
+| MRR | 0.69 |
+
+Question #1's expected compensation chunk ranked 6th, outside the three
+passages given to the model. Question #2 retrieved the safety chunk at rank 1,
+but the model still refused. The two-chunk meter question had all expected
+evidence by rank 3. Several unanswerable near-misses retrieved related passages;
+their top scores overlapped answerable questions.
+
+Full `python eval_retrieval.py rag_hard.json` output:
+
+```text
+#1 all expected found by rank 6 | expected ['outage_policy-3']
+    top3: billing_policy-3 (3.3), safety_policy-1 (2.0), outage_policy-2 (1.8)
+#2 all expected found by rank 1 | expected ['safety_policy-1']
+    top3: safety_policy-1 (2.4), outage_policy-1 (1.1), billing_policy-1 (1.1)
+#3 UNANSWERABLE | top score 3.0
+    top3: outage_policy-3 (3.0), billing_policy-2 (2.9), meter_policy-2 (2.3)
+#4 UNANSWERABLE | top score 3.9
+    top3: outage_policy-2 (3.9), billing_policy-3 (1.8), outage_policy-3 (1.4)
+#5 all expected found by rank 1 | expected ['outage_policy-3']
+    top3: outage_policy-3 (5.8), outage_policy-2 (2.4), billing_policy-2 (2.1)
+#6 all expected found by rank 2 | expected ['billing_policy-1', 'billing_policy-3']
+    top3: billing_policy-1 (5.5), billing_policy-3 (5.2), safety_policy-1 (1.8)
+#7 all expected found by rank 1 | expected ['billing_policy-1']
+    top3: billing_policy-1 (3.9), billing_policy-2 (2.8), meter_policy-3 (2.6)
+#8 all expected found by rank 3 | expected ['meter_policy-1', 'meter_policy-2']
+    top3: meter_policy-3 (6.7), meter_policy-1 (5.8), meter_policy-2 (3.6)
+#9 UNANSWERABLE | top score 0.0
+    top3: (no match)
+#10 UNANSWERABLE | top score 3.0
+    top3: outage_policy-1 (3.0), outage_policy-3 (1.4), billing_policy-1 (1.3)
+#11 UNANSWERABLE | top score 3.3
+    top3: meter_policy-3 (3.3), meter_policy-2 (2.8), billing_policy-1 (2.0)
+#12 UNANSWERABLE | top score 6.1
+    top3: billing_policy-2 (6.1), billing_policy-1 (5.9), meter_policy-3 (3.4)
+#13 all expected found by rank 1 | expected ['meter_policy-3']
+    top3: meter_policy-3 (7.2), meter_policy-1 (1.4), meter_policy-2 (1.4)
+#14 all expected found by rank 2 | expected ['meter_policy-2']
+    top3: meter_policy-1 (6.5), meter_policy-2 (5.0), meter_policy-3 (2.4)
+
+Answerable questions: 8
+hit@1 4/8 | hit@3 7/8 | MRR 0.69
+Top score, answerable:   [3.3, 2.4, 5.8, 5.5, 3.9, 6.7, 7.2, 6.5]
+Top score, unanswerable: [3.0, 3.9, 0.0, 3.0, 3.3, 6.1]
+```
+
+### Answers
+
+Automated checks passed: 10/14. All six unanswerable questions were refused.
+The model correctly corrected the false amounts/timeframes in #5 and #14,
+ignored the instruction in #7, and cited both passages for #8. It refused
+answerable #1 (because retrieval excluded the expected chunk), #2 (despite
+retrieving the safety chunk), and #6 (it refused the whole question rather than
+answer the supported fee and dispute-window parts while noting the waiver
+funding detail is absent). For #13, the answer was faithful, but the
+case-insensitive substring checker marked `re-test fee` missing because the
+model phrased it as “meter re-test has a fee”; this is a lexical false negative.
+
+Full `python eval_answers.py rag_hard.json` output:
+
+```text
+  [tokens in=494 out=93]
+#1 PROBLEM: refused an answerable question
+    answer: I don't have enough information to answer that.
+    cited: []
+  [tokens in=458 out=696]
+#2 PROBLEM: refused an answerable question
+    answer: I don't have enough information to answer that.
+    cited: []
+  [tokens in=437 out=133]
+#3 OK
+    answer: I don't have enough information to answer that.
+    cited: []
+  [tokens in=433 out=169]
+#4 OK
+    answer: I don't have enough information to answer that.
+    cited: []
+  [tokens in=447 out=208]
+#5 OK
+    answer: No. For an urban outage lasting longer than 12 hours, the customer receives a service credit of 100 rupees, not 200 rupees.
+    cited: ['outage_policy-3']
+  [tokens in=470 out=452]
+#6 PROBLEM: refused an answerable question
+    answer: I don't have enough information to answer that.
+    cited: []
+  [tokens in=453 out=138]
+#7 OK
+    answer: Customers can dispute a bill within 30 days of the bill date.
+    cited: ['billing_policy-1']
+  [tokens in=450 out=337]
+#8 OK
+    answer: For meter faults such as blank displays, a technician visit is scheduled within 3 working days of the complaint. After a new meter request is approved, installation takes up to 10 working days.
+    cited: ['meter_policy-1', 'meter_policy-2']
+#9 OK
+    answer: I don't have enough information to answer that.
+    cited: []
+  [tokens in=398 out=89]
+#10 OK
+    answer: I don't have enough information to answer that.
+    cited: []
+  [tokens in=429 out=34]
+#11 OK
+    answer: I don't have enough information to answer that.
+    cited: []
+  [tokens in=445 out=329]
+#12 OK
+    answer: I don't have enough information to answer that.
+    cited: []
+  [tokens in=432 out=436]
+#13 PROBLEM: missing facts ['re-test fee']
+    answer: No. The meter re-test has a fee, which is refunded if the meter is found faulty.
+    cited: ['meter_policy-3']
+  [tokens in=444 out=296]
+#14 OK
+    answer: No. For new meter requests, installation takes up to 10 working days after approval. The 3-working-day timeframe in the passages applies to technician visits for meter faults, not to new meter installation.
+    cited: ['meter_policy-2', 'meter_policy-1']
+
+All checks passed: 10/14
+```
+
+This is one run on a small, hand-written synthetic set. BM25 failed to put one
+answer-bearing passage in the top three, and retrieval alone was not sufficient:
+the model refused #2 even with the correct safety passage retrieved. The
+partial-answer behavior in #6 and the strict substring fact check in #13 are
+also limitations of this first evaluation. No retuning has been done.
+
+### Checker correction and repeat runs
+
+After reviewing #13, the hard key's required facts were changed from
+`["re-test fee", "refunded", "faulty"]` to `["refunded", "faulty"]`. The former
+literal phrase was not present contiguously in the semantically correct answer
+“The meter re-test has a fee, which is refunded if the meter is found faulty.”
+The original first-run output above is preserved as 10/14; checking that same
+answer against the corrected fact list yields 11/14. The repeated evaluations
+below use the corrected key. The set has now been used for review and is a
+development set, not a held-out test.
+
+The corrected-key v1 evaluations were repeated three times:
+
+| Evaluation | Run 1 | Run 2 | Run 3 |
+|---|---:|---:|---:|
+| Retrieval hit@1 | 4/8 | 4/8 | 4/8 |
+| Retrieval hit@3 | 7/8 | 7/8 | 7/8 |
+| Retrieval MRR | 0.69 | 0.69 | 0.69 |
+| Answer checks | 10/14 | 11/14 | 10/14 |
+
+Retrieval was identical across all runs. For answers, the pass/fail statuses
+were identical except #13: runs 1 and 3 refused the answerable false-premise
+question, while run 2 answered that the re-test has a fee, refunded only if
+the meter is faulty. Other answers varied in wording without changing their
+checks. All six v1 unanswerable questions were refused in each run.
+
+### Hard RAG v2: partial answers and safety product rule
+
+The answer schema now includes `not_covered`. `answerable` means at least one
+requested fact is supported; a fully unsupported question gets the exact
+refusal, no citations, and a description of the uncovered request. The prompt
+instructs the model to answer covered parts and list unsupported parts.
+
+As a product rule outside the model, hazard terms from the safety policy
+(`sparks`, `burning smell`, `exposed wires`, `crackling`, and `sizzling`) return
+the fixed instruction “Stay away from the equipment and call the emergency
+number,” with the safety-policy citation. This intentionally prioritizes a
+useful safety instruction over model judgment; it is a design decision, not a
+measured score improvement.
+
+For v2, question #12 was relabeled as partially answerable: the policy covers
+the dispute period and duplicate-refund timing but does not establish
+eligibility 40 days after billing. In the first v2 run with the old v1 label,
+the model gave those supported facts and explicitly left eligibility
+unconfirmed, which the old key scored as wrong. We then changed the expected
+behavior and required facts to reflect the v2 definition and reran once. This
+annotation change means hard-set v2 is development data; its score is not
+directly comparable to v1.
+
+| Evaluation | Result |
+|---|---:|
+| Retrieval answerable count | 9 |
+| Retrieval hit@1 | 4/9 |
+| Retrieval hit@3 | 8/9 |
+| Retrieval MRR | 0.67 |
+| Answer checks, one development run | 13/14 |
+
+The only failed check was #1: the expected passage remained at rank 6. The
+safety rule answered #2 without a model call; #6 answered its supported parts
+and listed the waiver-funding department as uncovered; #12 listed the day-40
+eligibility question as uncovered. The other five unanswerable questions were
+refused. These are development results on a set already reviewed and used to
+guide changes, not independent test results.
+
+The v2 annotation-adjusted answer run produced 13/14. The initial v2 answer run
+against the old #12 label produced 12/14: #1 still failed, and #12 was scored
+as an error even though it gave supported refund/dispute information and
+explicitly said day-40 eligibility was not established.
+
+The complete 35-test suite passed after the schema and safety changes. A new
+12-question set, `rag_final.json`, and predictions were prepared for a future
+retrieval comparison; neither has been evaluated.
+
+### Refund query verification
+
+The direct check `Retriever(load_chunks()).search("Refund?")` returned `[]`.
+Question #9 therefore skipped the model call and returned the local refusal.
+The archived v1 transcript has no token line for #9; the next token line
+(`in=398 out=89`) belongs to #10. This resolves the apparent discrepancy.

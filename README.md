@@ -33,6 +33,8 @@ them through a FastAPI REST API. Uses synthetic data only.
 - eval_retrieval.py: hit@1, hit@3, MRR, and unanswerable top-score evaluation
 - rag_questions_v1.json: original 10-question retrieval key
 - rag_questions.json: expanded 14-question retrieval key
+- rag_hard.json: 14-question near-miss and no-keyword challenge set
+- rag_final.json: 12-question, unrun comparison set for a future retrieval version
 - rag_answer.py and eval_answers.py: citation-validated answers and answer scoring
 - test_rag.py: fake-model tests for citations, refusal, and untrusted input
 - db.py: SQLite connection and saving
@@ -75,8 +77,10 @@ schema category. Earlier held-out sets are retired after review.
 
 Pipeline: synthetic Markdown policies -> paragraph chunks with ids -> BM25
 retrieval (top 3) -> LLM answers using only retrieved passages. The response
-schema validates `answerable`, `answer`, and `citations`; invented citation ids
-and uncited answers are rejected and retried.
+schema validates `answerable`, `answer`, `citations`, and `not_covered`;
+invented citation ids and uncited answers are rejected and retried. Safety
+hazard keywords trigger a deterministic instruction from the safety policy,
+independent of the LLM.
 
 Install the retrieval dependency, then list chunks and run both evaluations:
 
@@ -86,19 +90,43 @@ Install the retrieval dependency, then list chunks and run both evaluations:
     python eval_retrieval.py
     python eval_answers.py
 
-Results (14 hand-written questions, synthetic documents):
+Results (hand-written questions, synthetic documents):
+
+| Set/version | hit@1 | hit@3 | MRR | Answer checks |
+|---|---:|---:|---:|---:|
+| Easy 14, v1 | 10/11 | 11/11 | 0.95 | 14/14 |
+| Hard 14, v1 (corrected fact key, 3 runs) | 4/8 | 7/8 | 0.69 | 10-11/14 |
+| Hard 14, v2 (development run) | 4/9 | 8/9 | 0.67 | 13/14 |
+
 - Retrieval: hit@1 10/11, hit@3 11/11, MRR 0.95. The two-chunk question
   needed rank 2 to retrieve both expected chunks.
 - Answers: 14/14 checks passed in each of three runs, including 3/3 correct
   refusals. Manual review found the answers faithful to the cited passages.
 - Limits: tiny corpus (10 chunks); the questions and answer facts were written
   by the same person who wrote the documents; every question shared at least
-  one word with its answer passage. The answer model was not tested with a
-  wrong or missing passage. Harder near-miss and no-keyword questions are next.
+  one word with its answer passage.
 
-See `results.md` for outputs and run-to-run wording differences. `test_rag.py`
-uses a fake model to cover schema validation, citation allow-listing, refusal,
-and escaped untrusted input.
+Hard-set v1 (14 questions, separate from the first set):
+- Retrieval: hit@1 4/8, hit@3 7/8, MRR 0.69. One answer-bearing chunk ranked
+  6th, outside the model's top 3; another was retrieved first but the model
+  still refused.
+- Answers with the corrected #13 facts: 10/14, 11/14, and 10/14 across three
+  runs. The only pass/fail variation was #13's wording versus a literal check.
+- This small, hand-written challenge is exploratory, not a general quality
+  estimate. The v1 prompt and policy documents were unchanged during its three
+  repeats; v2 schema and safety changes are tracked separately.
+
+Hard-set v2 is a development-set run after adding partial answers and the
+deterministic safety rule. With #12 labeled as partially answerable, it scored
+13/14 checks in one run; #1 remained a retrieval miss. This is not a held-out
+estimate. `rag_final.json` is the separately written 12-question set for a
+future Step 5 comparison; it has predictions recorded and has not been evaluated.
+Use `python eval_retrieval.py rag_final.json` and
+`python eval_answers.py rag_final.json` when recording its pre-Step-5 baseline.
+
+See `results.md` for full outputs and run-to-run wording differences.
+`test_rag.py` uses a fake model to cover schema validation, citation
+allow-listing, refusal, and escaped untrusted input.
 
 ## Known limitations
 - Keyword rules still miss some question intent and unfamiliar issue wording.

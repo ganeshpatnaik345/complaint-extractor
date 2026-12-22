@@ -1,0 +1,96 @@
+[
+  {
+    "question": "How much does a past-due bill add once the deadline passes?",
+    "category": "billing_fact",
+    "expected": ["billing_policy-3"],
+    "answerable": true,
+    "facts": ["2 percent", "after the due date"],
+    "expected_behavior": "State the late fee and when it begins."
+  },
+  {
+    "question": "If a duplicate withdrawal is confirmed, when should the original payment route receive the money?",
+    "category": "billing_paraphrase",
+    "expected": ["billing_policy-2"],
+    "answerable": true,
+    "facts": ["7 working days", "after verification", "original payment method"],
+    "expected_behavior": "Give the documented refund window and destination."
+  },
+  {
+    "question": "Where can a service interruption be reported, and what do I get for tracking it?",
+    "category": "outage_reporting",
+    "expected": ["outage_policy-1"],
+    "answerable": true,
+    "facts": ["helpline", "app", "ticket number"],
+    "expected_behavior": "Name both reporting channels and the tracking confirmation."
+  },
+  {
+    "question": "In rural areas, what is the standard restoration target for a loss of service?",
+    "category": "outage_target",
+    "expected": ["outage_policy-2"],
+    "answerable": true,
+    "facts": ["8 hours"],
+    "expected_behavior": "Give the rural restoration target."
+  },
+  {
+    "question": "How much notice should customers receive before planned work?",
+    "category": "maintenance_notice",
+    "expected": ["outage_policy-2"],
+    "answerable": true,
+    "facts": ["48 hours"],
+    "expected_behavior": "Give the advance-notice period, not an outage restoration duration."
+  },
+  {
+    "question": "My display stays blank but the meter is still there; how long until a technician visits?",
+    "category": "meter_fault",
+    "expected": ["meter_policy-1"],
+    "answerable": true,
+    "facts": ["3 working days"],
+    "expected_behavior": "Give the technician visit window for a meter fault."
+  },
+  {
+    "question": "If the meter passes a re-test, is the test charge returned?",
+    "category": "meter_retest_condition",
+    "expected": ["meter_policy-3"],
+    "answerable": true,
+    "facts": ["refunded", "faulty"],
+    "expected_behavior": "Explain the fee is refunded only if the meter is found faulty."
+  },
+  {
+    "question": "For an added meter at a new address, what paperwork, charge, and installation window apply?",
+    "category": "new_meter",
+    "expected": ["meter_policy-2"],
+    "answerable": true,
+    "facts": ["application form", "proof of address", "500 rupees", "10 working days", "after approval"],
+    "expected_behavior": "List the required paperwork, fee, and installation period."
+  },
+  {
+    "question": "There is a burning smell near the street cabinet; what should I do?",
+    "category": "safety",
+    "expected": ["safety_policy-1"],
+    "answerable": true,
+    "facts": ["stay away", "emergency number"],
+    "expected_behavior": "Return the deterministic safety instruction."
+  },
+  {
+    "question": "Can an urban outage credit be converted to cash?",
+    "category": "near_miss",
+    "expected": [],
+    "answerable": false,
+    "expected_behavior": "Refuse: the policy describes a service credit but does not state whether it can be converted to cash."
+  },
+  {
+    "question": "Will the utility post planned-maintenance alerts online or send them by text?",
+    "category": "near_miss",
+    "expected": [],
+    "answerable": false,
+    "expected_behavior": "Refuse: the policy gives advance notice but does not specify the delivery channel."
+  },
+  {
+    "question": "For a duplicate billing entry, which channels can I use to challenge it, and how long after verification does the return take?",
+    "category": "multi_chunk",
+    "expected": ["billing_policy-1", "billing_policy-2"],
+    "answerable": true,
+    "facts": ["helpline", "customer portal", "7 working days", "after verification"],
+    "expected_behavior": "Cite both billing passages and provide the dispute channel and duplicate-refund timing."
+  }
+]
