@@ -1,0 +1,52 @@
+[
+  {
+    "question": "How long do I have to dispute a bill?",
+    "expected": ["billing_policy-1"],
+    "answerable": true
+  },
+  {
+    "question": "How quickly do I get my money back after being billed twice for one period?",
+    "expected": ["billing_policy-2"],
+    "answerable": true
+  },
+  {
+    "question": "What is the penalty rate after a bill's due date, and how often can it be waived?",
+    "expected": ["billing_policy-3"],
+    "answerable": true
+  },
+  {
+    "question": "If the power goes out, where can I report it and what confirmation do I get?",
+    "expected": ["outage_policy-1"],
+    "answerable": true
+  },
+  {
+    "question": "How many hours does a city interruption usually take to restore?",
+    "expected": ["outage_policy-2"],
+    "answerable": true
+  },
+  {
+    "question": "What compensation do city customers get if electricity is down for more than half a day?",
+    "expected": ["outage_policy-3"],
+    "answerable": true
+  },
+  {
+    "question": "My meter is not sending readings anymore; when should the technician arrive?",
+    "expected": ["meter_policy-1"],
+    "answerable": true
+  },
+  {
+    "question": "What fee is charged for changing the name on my account?",
+    "expected": [],
+    "answerable": false
+  },
+  {
+    "question": "Does the utility offer a subsidy for installing solar panels?",
+    "expected": [],
+    "answerable": false
+  },
+  {
+    "question": "What is the manager's direct phone number?",
+    "expected": [],
+    "answerable": false
+  }
+]

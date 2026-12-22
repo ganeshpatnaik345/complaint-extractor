@@ -1,0 +1,83 @@
+[
+  {
+    "question": "How long do I have to dispute a bill?",
+    "expected": ["billing_policy-1"],
+    "answerable": true,
+    "facts": ["30 days"]
+  },
+  {
+    "question": "How quickly do I get my money back after being billed twice for one period?",
+    "expected": ["billing_policy-2"],
+    "answerable": true,
+    "facts": ["7 working days", "after verification"]
+  },
+  {
+    "question": "What is the penalty rate after a bill's due date, and how often can it be waived?",
+    "expected": ["billing_policy-3"],
+    "answerable": true,
+    "facts": ["2 percent", "once per year"]
+  },
+  {
+    "question": "If the power goes out, where can I report it and what confirmation do I get?",
+    "expected": ["outage_policy-1"],
+    "answerable": true,
+    "facts": ["helpline", "app", "ticket number"]
+  },
+  {
+    "question": "How many hours does a city interruption usually take to restore?",
+    "expected": ["outage_policy-2"],
+    "answerable": true,
+    "facts": ["4 hours"]
+  },
+  {
+    "question": "What compensation do city customers get if electricity is down for more than half a day?",
+    "expected": ["outage_policy-3"],
+    "answerable": true,
+    "facts": ["12 hours", "100 rupees"]
+  },
+  {
+    "question": "My meter is not sending readings anymore; when should the technician arrive?",
+    "expected": ["meter_policy-1"],
+    "answerable": true,
+    "facts": ["3 working days"]
+  },
+  {
+    "question": "What fee is charged for changing the name on my account?",
+    "expected": [],
+    "answerable": false
+  },
+  {
+    "question": "Does the utility offer a subsidy for installing solar panels?",
+    "expected": [],
+    "answerable": false
+  },
+  {
+    "question": "What is the manager's direct phone number?",
+    "expected": [],
+    "answerable": false
+  },
+  {
+    "question": "What paperwork and payment are needed for an additional meter, and how long until it is installed?",
+    "expected": ["meter_policy-2"],
+    "answerable": true,
+    "facts": ["application form", "proof of address", "500 rupees", "10 working days"]
+  },
+  {
+    "question": "If the meter test shows it is defective, do I get the test charge back?",
+    "expected": ["meter_policy-3"],
+    "answerable": true,
+    "facts": ["re-test fee", "refunded", "faulty"]
+  },
+  {
+    "question": "If I notice sparks or exposed wires, what action should I take?",
+    "expected": ["safety_policy-1"],
+    "answerable": true,
+    "facts": ["stay away", "emergency number", "1 hour"]
+  },
+  {
+    "question": "For a duplicate charge on a bill, how long is the dispute window and when is the duplicate amount returned?",
+    "expected": ["billing_policy-1", "billing_policy-2"],
+    "answerable": true,
+    "facts": ["30 days", "7 working days"]
+  }
+]

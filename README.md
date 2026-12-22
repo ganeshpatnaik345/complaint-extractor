@@ -28,6 +28,13 @@ them through a FastAPI REST API. Uses synthetic data only.
 - predictions3.md: predictions recorded before the latest held-out runs
 - runs/: JSON details for each evaluation run
 - results.md: archived baselines and repeated evaluation scores
+- docs/: synthetic policy pages for the RAG retrieval exercise
+- chunking.py and retrieve.py: passage chunking and BM25 keyword retrieval
+- eval_retrieval.py: hit@1, hit@3, MRR, and unanswerable top-score evaluation
+- rag_questions_v1.json: original 10-question retrieval key
+- rag_questions.json: expanded 14-question retrieval key
+- rag_answer.py and eval_answers.py: citation-validated answers and answer scoring
+- test_rag.py: fake-model tests for citations, refusal, and untrusted input
 - db.py: SQLite connection and saving
 - ingest.py: CSV -> extract -> database (safe to re-run)
 - main.py: FastAPI endpoints
@@ -63,6 +70,35 @@ The complaint tags and escaping reduce prompt-injection exposure but do not
 guarantee truthfulness; model outputs should not trigger actions without
 independent checks. The original v2 LLM baseline already had the `safety`
 schema category. Earlier held-out sets are retired after review.
+
+## RAG: policy Q&A with citations
+
+Pipeline: synthetic Markdown policies -> paragraph chunks with ids -> BM25
+retrieval (top 3) -> LLM answers using only retrieved passages. The response
+schema validates `answerable`, `answer`, and `citations`; invented citation ids
+and uncited answers are rejected and retried.
+
+Install the retrieval dependency, then list chunks and run both evaluations:
+
+    python -m pip install rank-bm25
+    python chunking.py
+    python retrieve.py
+    python eval_retrieval.py
+    python eval_answers.py
+
+Results (14 hand-written questions, synthetic documents):
+- Retrieval: hit@1 10/11, hit@3 11/11, MRR 0.95. The two-chunk question
+  needed rank 2 to retrieve both expected chunks.
+- Answers: 14/14 checks passed in each of three runs, including 3/3 correct
+  refusals. Manual review found the answers faithful to the cited passages.
+- Limits: tiny corpus (10 chunks); the questions and answer facts were written
+  by the same person who wrote the documents; every question shared at least
+  one word with its answer passage. The answer model was not tested with a
+  wrong or missing passage. Harder near-miss and no-keyword questions are next.
+
+See `results.md` for outputs and run-to-run wording differences. `test_rag.py`
+uses a fake model to cover schema validation, citation allow-listing, refusal,
+and escaped untrusted input.
 
 ## Known limitations
 - Keyword rules still miss some question intent and unfamiliar issue wording.
